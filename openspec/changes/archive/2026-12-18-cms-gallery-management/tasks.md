@@ -82,7 +82,7 @@
 - [x] 10.5 `npm run seed:gallery` en producción (`gallery/production/`); no tocar `gallery/development/`
 - [x] 10.6 Tokens de Blob en Vercel Production confirmados; commit y push en `develop` hechos (el PR y merge a `main` los hace el equipo manualmente)
 - [x] 10.8 Rollback: si algo falla tras el deploy, revertir al deployment anterior en Vercel; la tabla `gallery_images` queda sin uso e inofensiva
-- [ ] 10.9 Archivar change y actualizar roadmap
+- [x] 10.9 Archivar change y actualizar roadmap
 
 ## 11. Follow-ups (fuera de este change)
 
