@@ -31,7 +31,7 @@ const DELIVERY_OPTIONS: {
     icon: Home,
     title: 'Retiro presencial',
     description:
-      'Pasás a buscar tu pedido directamente en nuestra dirección (San Miguel, Provincia de Buenos Aires).',
+      'Retirás tu pedido los sábados, domingos y feriados en el stand de TikkiGuau, en la Plaza de las Carretas (Muñíz, Provincia de Buenos Aires).',
   },
   {
     method: 'CORREO_SUCURSAL',

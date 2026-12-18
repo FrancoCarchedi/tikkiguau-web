@@ -17,7 +17,7 @@ const DELIVERY_OPTIONS: {
     icon: Home,
     title: "Retiro presencial",
     description:
-      "Pasás a buscar tu pedido directamente en nuestra dirección (San Miguel, Provincia de Buenos Aires).",
+      "Retirás tu pedido los sábados, domingos y feriados en el stand de TikkiGuau, en la Plaza de las Carretas (Muñíz, Provincia de Buenos Aires).",
     accent: "#2A6A5C",
     tagBg: "#2A6A5C",
   },
@@ -121,10 +121,6 @@ export default function ShippingSection({
               const Icon = opt.icon;
               const amountArs = resolveShippingAmount(shippingPrices, opt.method);
               const tag = formatShippingTag(amountArs);
-              const description =
-                opt.method === "PICKUP" && amountArs === 0
-                  ? `${opt.description} Sin costo adicional de envío.`
-                  : opt.description;
 
               return (
                 <div
@@ -147,7 +143,7 @@ export default function ShippingSection({
                   </div>
                   <div>
                     <h4 className="font-semibold text-zinc-800 mb-1">{opt.title}</h4>
-                    <p className="text-sm text-zinc-500 leading-relaxed">{description}</p>
+                    <p className="text-sm text-zinc-500 leading-relaxed">{opt.description}</p>
                   </div>
                 </div>
               );
