@@ -293,7 +293,7 @@ model WholesalePriceRule {
   @@map("wholesale_price_rules")
 }
 
-/// Fila única (id = "default") con los parámetros globales del canal mayorista.
+/// Fila Ãºnica (id = "default") con los parÃ¡metros globales del canal mayorista.
 model WholesaleSettings {
   id                    String   @id @default("default")
   isEnabled             Boolean  @default(true)
@@ -315,7 +315,7 @@ enum WholesaleOrderStatus {
 }
 
 /// Pedido mayorista recibido desde /mayorista. Aislado de `Order` (retail): sin relaciones con otras tablas.
-/// `items` es un snapshot histórico (precios, nombres y cantidades vigentes al crear el pedido).
+/// `items` es un snapshot histÃ³rico (precios, nombres y cantidades vigentes al crear el pedido).
 model WholesaleOrder {
   id             String               @id @default(cuid())
   orderNumber    String               @unique
@@ -331,4 +331,20 @@ model WholesaleOrder {
 
   @@index([status, createdAt])
   @@map("wholesale_orders")
+}
+
+/// Imagen de la galeria de la home administrada desde el CMS. Aislada: sin relaciones con otras tablas.
+/// `pathname` es la clave del archivo en Vercel Blob; `sortOrder` lo reescribe por completo `PUT /api/gallery`.
+model GalleryImage {
+  id        String   @id @default(cuid())
+  url       String
+  pathname  String   @unique
+  altText   String?  @db.VarChar(150)
+  isActive  Boolean  @default(true)
+  sortOrder Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([isActive, sortOrder])
+  @@map("gallery_images")
 }

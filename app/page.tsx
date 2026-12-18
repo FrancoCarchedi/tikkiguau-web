@@ -1,5 +1,7 @@
 import { getPublicCatalog } from '@/lib/catalog/get-public-catalog'
 import { getStaticCatalogFallback } from '@/lib/catalog/static-fallback'
+import { getPublicGallery } from '@/lib/gallery/get-public-gallery'
+import { getStaticGalleryFallback } from '@/lib/gallery/static-fallback'
 import Navbar from "@/components/web/Navbar";
 import Hero from "@/components/web/Hero";
 import ProductsSection from "@/components/web/ProductsSection";
@@ -21,8 +23,17 @@ async function loadCatalog() {
   }
 }
 
+async function loadGallery() {
+  try {
+    const images = await getPublicGallery()
+    return images.length > 0 ? images : getStaticGalleryFallback()
+  } catch {
+    return getStaticGalleryFallback()
+  }
+}
+
 export default async function Home() {
-  const catalog = await loadCatalog()
+  const [catalog, galleryImages] = await Promise.all([loadCatalog(), loadGallery()])
 
   return (
     <CatalogProvider catalog={catalog}>
@@ -30,7 +41,7 @@ export default async function Home() {
       <main>
         <Hero />
         <ProductsSection productPrices={catalog.productPrices} />
-        <GallerySection baseColors={catalog.baseColors} />
+        <GallerySection images={galleryImages} />
         <SizesSection />
         <ShippingSection shippingPrices={catalog.shippingPrices} />
         <TestimonialsSection />

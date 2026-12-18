@@ -28,6 +28,12 @@ const envSchema = z.object({
   MP_CHECKOUT_ENABLED: z.enum(['true', 'false']).optional(),
   NEXT_PUBLIC_MP_CHECKOUT_ENABLED: z.enum(['true', 'false']).optional(),
 
+  // Vercel Blob (galería) — opcionales: la app arranca sin ellas, pero no se puede administrar la galería
+  BLOB_READ_WRITE_TOKEN: z.string().min(1).optional(),
+  BLOB_STORE_ID: z.string().min(1).optional(),
+  /** Fuerza el prefijo de archivos (p. ej. scripts locales que operan sobre producción) */
+  GALLERY_STORAGE_ENV: z.enum(['production', 'development']).optional(),
+
   // Usuario administrador (solo requeridas en tiempo de ejecución del seeder)
   ADMIN_NAME: z
     .string('ADMIN_NAME es requerida')
