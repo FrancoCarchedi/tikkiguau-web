@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import {
   ClipboardListIcon,
+  ImagesIcon,
   LogOutIcon,
   PackageIcon,
   StoreIcon,
@@ -53,6 +54,8 @@ const wholesaleItems = [
   { title: 'Reglas y precios', href: '/admin/mayorista', icon: WarehouseIcon },
   { title: 'Pedidos', href: '/admin/mayorista/pedidos', icon: ClipboardListIcon },
 ]
+
+const websiteItems = [{ title: 'Galería', href: '/admin/galeria', icon: ImagesIcon }]
 
 export function AdminSidebar({ user }: { user: User }) {
   const pathname = usePathname()
@@ -134,6 +137,25 @@ export function AdminSidebar({ user }: { user: User }) {
           <SidebarGroupContent>
             <SidebarMenu>
               {wholesaleItems.map((item) => (
+                <SidebarMenuItem key={item.href}>
+                  <SidebarMenuButton
+                    render={<Link href={item.href} />}
+                    isActive={pathname === item.href}
+                  >
+                    <item.icon />
+                    <span>{item.title}</span>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              ))}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+
+        <SidebarGroup>
+          <SidebarGroupLabel>Sitio web</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              {websiteItems.map((item) => (
                 <SidebarMenuItem key={item.href}>
                   <SidebarMenuButton
                     render={<Link href={item.href} />}

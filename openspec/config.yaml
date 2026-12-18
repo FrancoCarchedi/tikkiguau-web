@@ -25,6 +25,7 @@ context: |
   - Confirmación con número de orden (`TK-XXXX`), datos Mercado Pago en UI y CTA WhatsApp (consultas/comprobante)
   - Emails transaccionales (Resend + React Email): reserva cliente+Melizza; APPROVED/REJECTED/DELIVERED con allowlist; reenvío manual en CMS
   - Venta mayorista (`/mayorista`, `/admin/mayorista`): sin pasarela de pago ni enlaces desde la home (la URL se comparte directamente); "Enviar pedido" abre un diálogo de confirmación, guarda el pedido en BD (`wholesale_orders`, `WH-<n>`, teléfono obligatorio, snapshot recalculado en el servidor) y luego abre WhatsApp (si el texto excede el límite de URL: "Copiar texto" + instrucciones); pedidos visibles en CMS `/admin/mayorista/pedidos` con estados Nuevo/Contactado/Cerrado/Cancelado; reglas y requisitos configurables en CMS (tablas aisladas `wholesale_price_rules`, `wholesale_settings` y `wholesale_orders`); lógica pura con tests Vitest en `lib/wholesale/` (`npm run test`)
+  - Galería de la home administrable (`/admin/galeria`): imágenes en Vercel Blob (store único, privado y compartido; prefijos `gallery/production/` y `gallery/development/`; lectura por el proxy público `/api/gallery/media/...`), tabla aislada `gallery_images`, filas completas de 3 imágenes activas (3–12; total ≤ 18), pausar con `isActive`, guardado atómico y drag & drop con dnd-kit; lógica pura con tests Vitest en `lib/gallery/` (`npm run seed:gallery` para el seed inicial)
   - Specs OpenSpec activas bajo `openspec/specs/`; changes archivados en `openspec/changes/archive/`
 
   **Pendiente / follow-ups menores (no bloquean el lanzamiento del diseñador):**
@@ -43,6 +44,7 @@ context: |
   - **Data fetching (CMS):** TanStack Query v5 + Axios en hooks bajo `app/admin/(protected)/hooks/`
   - **Formularios:** react-hook-form + zod (ej. `app/admin/sign-in/schemas/`)
   - **Notificaciones:** sonner (Toaster en layout admin)
+  - **Almacenamiento de imágenes (galería):** Vercel Blob (`@vercel/blob`, subida de cliente) + drag & drop con `@dnd-kit`
   - **Deploy:** Vercel
 
   ## Estructura del proyecto
